@@ -64,7 +64,7 @@ public class Loader {
      */
     private static int getAleatorio(int hasta) {
         // TODO: 21 - Genera un número aleatorio entre 1 y "hasta" ambos inclusive utilizando la clase Random
-        return 0;
+        return generadorAleatorio.nextInt(1, hasta) + 1;
     }
 
     /**
@@ -73,7 +73,7 @@ public class Loader {
      */
     private static int getAleatorio() {
         // TODO: 22 - Genera un número aleatorio entre MIN_PRECIO y MAX_PRECIO ambos inclusive utilizando la clase Random
-        return 0;
+        return generadorAleatorio.nextInt(MIN_PRECIO, MAX_PRECIO) + 1;
     }
 
     /**
@@ -84,7 +84,16 @@ public class Loader {
     private static String getTipoArticulo(int tipo) {
         // TODO: 23 - Devuelve el nombre del tipo de artículo en función del número recibido.
         // 1 -> RELOJ, 2 -> MOVIL, 3 -> TABLE, 4 -> EBOOK, 5 -> LAMPA, 6 -> CAMAR
-        return "";
+        return switch (tipo) {
+            case 1 -> "RELOJ";
+            case 2 -> "MOVIL";
+            case 3 -> "TABLE";
+            case 4 -> "EBOOK";
+            case 5 -> "LAMPA";
+            case 6 -> "CAMAR";
+            default -> "";
+        };
+
     }
     // endregion
 

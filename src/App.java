@@ -14,6 +14,9 @@ public class App {
     private static final int OPC_INSERT_POSITION = 4;
     private static final int OPC_REMOVE = 5;
     // endregion
+    String id;
+    Posicion posicion;
+    Articulo articulo;
 
     private Armario armario;
 
@@ -42,15 +45,15 @@ public class App {
 
         switch (numOpc) {
 
-            case OPC_EXIT:
+             case OPC_EXIT:
                 return true;
 
-            case OPC_DISPLAY:
+             case OPC_DISPLAY:
                 armario.pintar();
                 System.out.println("Hay " + armario.getCantidadArticulos() + " artículos.");
                 return false;
 
-            case OPC_QUERY:
+             case OPC_QUERY:
                 id = Gui.leerIdArticulo();
                 posicion = armario.estaArticulo(id);
                 if (posicion != null) {
@@ -60,7 +63,7 @@ public class App {
                 }
                 return false;
 
-            case OPC_INSERT_FIRST:
+             case OPC_INSERT_FIRST:
                 articulo = Gui.leerArticulo();
                 posicion = armario.insertarArticulo(articulo);
                 if (posicion != null) {
@@ -101,4 +104,67 @@ public class App {
         }
     }
 
+    /**
+     * private boolean OPC_REMOVE() {
+     *         id = Gui.leerIdArticulo();
+     *         posicion = armario.estaArticulo(id);
+     *         if (posicion != null) {
+     *             System.out.println("El artículo " + id + " está en la " + posicion);
+     *             if (Gui.leerConfirmacion("Seguro que desea sacarlo [S/N]", "S")) {
+     *                 armario.sacarArticulo(id);
+     *                 System.out.println("Artículo sacado");
+     *             }else{
+     *                 System.out.println("Artículo NO sacado");
+     *             }
+     *         }else{
+     *             System.out.println("El artículo " + id + " NO está en el armario");
+     *         }
+     *         return false;
+     *     }
+     *
+     *     private boolean OPC_INSERT_POSITION() {
+     *         articulo = Gui.leerArticulo();
+     *         posicion = Gui.leerPosicion();
+     *         if (armario.insertarArticulo(articulo, posicion)) {
+     *             System.out.println("El artículo " + articulo + " se ha metido en la " + posicion);
+     *         }else{
+     *             System.out.println("El artículo " + articulo + " NO se ha metido en el armario");
+     *         }
+     *         return false;
+     *     }
+     *
+     *     private boolean OPC_INSERT_FIRST() {
+     *         articulo = Gui.leerArticulo();
+     *         posicion = armario.insertarArticulo(articulo);
+     *         if (posicion != null) {
+     *             System.out.println("El artículo " + articulo + " se ha metido en la " + posicion);
+     *         }else{
+     *             System.out.println("El artículo " + articulo + " NO se ha metido en el armario");
+     *         }
+     *         return false;
+     *     }
+     *
+     *
+     *     private boolean OPC_QUERY() {
+     *         id = Gui.leerIdArticulo();
+     *         posicion = armario.estaArticulo(id);
+     *         if (posicion != null) {
+     *             System.out.println("El artículo " + id + " está en la " + posicion);
+     *         }else{
+     *             System.out.println("El artículo " + id + " NO está en el armario");
+     *         }
+     *         return false;
+     *     }
+     *
+     *     private boolean OPC_DISPLAY() {
+     *         armario.pintar();
+     *         System.out.println("Hay " + armario.getCantidadArticulos() + " artículos.");
+     *         return false;
+     *     }
+     *
+     *     private boolean OPC_EXIT() {
+     *         return true;
+     *     }
+     * @return
+     */
 }

@@ -33,6 +33,20 @@ public class Celda {
      */
     public void setArticulo(Articulo articulo, int numeroArticulo) {
         // TODO: 51 - El atributo con el número de artículo indicado en el parámetro apuntará al artículo pasado como parámetro (utiliza switch)
+        switch (numeroArticulo){
+            case 1:
+                articulo1 = articulo;
+                break;
+            case 2:
+                articulo2 = articulo;
+                break;
+            case 3:
+                articulo3 = articulo;
+                break;
+            case 4:
+                articulo4 = articulo;
+                break;
+        }
     }
 
     /**
@@ -42,7 +56,13 @@ public class Celda {
      */
     public Articulo getArticulo(int numeroArticulo) {
         // TODO: 52 - Devuelve la referencia al atributo artículo que hace referencia el parámetro (utiliza switch)
-        return null;
+        return switch (numeroArticulo) {
+            case 1 -> articulo1;
+            case 2 -> articulo2;
+            case 3 -> articulo3;
+            case 4 -> articulo4;
+            default -> null;
+        };
     }
 
     /**
@@ -64,7 +84,14 @@ public class Celda {
      */
     private boolean esArticulo(String id, int numeroArticulo) {
         // TODO: 53 - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se indica si es que ese artículo no es null
-        return false;
+        Articulo articulo = switch (numeroArticulo){
+            case 1 -> articulo1;
+            case 2 -> articulo2;
+            case 3 -> articulo3;
+            case 4 -> articulo4;
+            default -> null;
+        };
+        return articulo!=null && id.equals(articulo.getId());
     }
 
     /**

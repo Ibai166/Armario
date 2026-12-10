@@ -15,6 +15,9 @@ public class Articulo {
      */
     public Articulo(String id, String nombre, double precio) {
         // TODO: 31 - Inicializa los atributos con los parámetros pasados. El id se guarda en mayúsculas.
+        this.id = id.toUpperCase();
+        this.nombre = nombre;
+        this.precio = precio;
     }
 
     /**
@@ -22,6 +25,7 @@ public class Articulo {
      */
     public Articulo() {
         // TODO: 32 - Inicializa los atributos utilizando this() con cadenas vacías y valores a cero.
+       this("","",0);
     }
     // endregion
 

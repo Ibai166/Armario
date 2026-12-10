@@ -4,6 +4,8 @@ import java.util.Scanner;
  * Clase que contiene los métodos para mostrar el menú y leer datos por teclado.
  */
 public class Gui {
+    static Scanner scanner = new Scanner(System.in);
+
 
     public static void mostrarMenu() {
         System.out.println("*****************************************");
@@ -25,7 +27,9 @@ public class Gui {
      */
     public static int leerOpcion() {
         // TODO: 11 - Muestra el mensaje que pide una opción y lee utilizando un scanner la opción.
-        return 0;
+        System.out.printf("Opción: ");
+        int opcion = Integer.parseInt(scanner.nextLine());
+        return opcion;
     }
 
     /**
@@ -35,7 +39,9 @@ public class Gui {
      */
     public static String leerIdArticulo() {
         // TODO: 12 - Muestra el mensaje que pide el id del artículo y lo lee de la entrada estándar.
-        return "";
+        System.out.printf("Identificador del artículo: ");
+        String id = scanner.nextLine();
+        return id;
     }
 
     /**
@@ -47,7 +53,12 @@ public class Gui {
      */
     public static Articulo leerArticulo() {
         // TODO: 13 - Lee el identificador, nombre y precio del artículo (los mensajes terminan alineados como en el ejemplo) y devuelve una instancia del artículo con esos valores.
-        return new Articulo();
+        System.out.printf(leerIdArticulo());
+        System.out.printf("Nombre del artículo: ");
+        String nombre = scanner.nextLine();
+        System.out.printf("Precio del artículo: ");
+        int precio = Integer.parseInt(scanner.nextLine());
+        return new Articulo(leerIdArticulo(), nombre, precio);
     }
 
     /**
@@ -58,7 +69,11 @@ public class Gui {
      */
     public static Posicion leerPosicion() {
         // TODO: 14 - Lee el número de balda y celda y devuelve una instancia de la posición con esos valores.
-        return new Posicion();
+        System.out.printf("Número de la balda: ");
+        int balda = Integer.parseInt(scanner.nextLine());
+        System.out.printf("Número de la celda: ");
+        int celda = Integer.parseInt(scanner.nextLine());
+        return new Posicion(balda, celda);
     }
 
     /**
@@ -70,7 +85,9 @@ public class Gui {
      */
     public static boolean leerConfirmacion(String txt, String iniConfirmacion) {
         // TODO: 15 - Muestra un mensaje con el texto txt y lee de la entrada estándar la respuesta. Si empieza por iniConfirmacion en mayúsculas o minúsculas devuelve true.
-        return true;
+        System.out.print(txt);
+        String respuesta = scanner.nextLine().trim();
+        return respuesta.toLowerCase().startsWith(iniConfirmacion.toLowerCase());
     }
 
 }
