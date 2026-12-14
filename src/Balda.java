@@ -19,6 +19,11 @@ public class Balda {
      */
     public Balda() {
         // TODO: 61 - Inicializa los atributos
+        celda1 = new Celda();
+        celda2 = new Celda();
+        celda3 = new Celda();
+        celda4 = new Celda();
+        celda5 = new Celda();
     }
     // endregion
 
@@ -34,6 +39,13 @@ public class Balda {
      */
     public Celda getCelda(int numeroCelda) {
         // TODO: 62 - Devuelve la referencia al atributo que se corresponde con el parámetro (utiliza switch)
+        switch (numeroCelda){
+            case 1: return celda1;
+            case 2: return celda2;
+            case 3: return celda3;
+            case 4: return celda4;
+            case 5: return celda5;
+        }
         return null;
     }
 
@@ -44,6 +56,10 @@ public class Balda {
     public int getCantidadArticulos() {
         int n = 0;
         // TODO: 63 - Contabiliza la cantidad de artículos que hay en una balda. Utiliza un bucle para acceder a cada celda con getCelda y el método getCantidadArticulos de celda.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            n += celda.getCantidadArticulos();
+        }
         return n;
     }
 
@@ -54,6 +70,10 @@ public class Balda {
     public int getCapacidadArticulos() {
         int n = 0;
         // TODO: 64 - Contabiliza la capacidad de artículos que hay en una balda.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            n += celda.getCapacidadArticulos();
+        }
         return n;
     }
     // endregion
@@ -65,6 +85,12 @@ public class Balda {
      */
     public boolean haySitio() {
         // TODO: 65 - Devuelve si hay sitio en alguna celda de la balda.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.haySitio()){
+                return true;
+            }
+        }
         return false;
     }
 
@@ -75,6 +101,12 @@ public class Balda {
      */
     public int estaArticulo(String id) {
         // TODO: 66 - Devuelve si hay un artículo con el id indicado en alguna celda de la balda.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.estaArticulo(id)){
+                return i;
+            }
+        }
         return 0;
     }
 
@@ -85,6 +117,13 @@ public class Balda {
      */
     public int insertarArticulo(Articulo articulo) {
         // TODO: 67 - Inserta el artículo pasado como parámetro en la primera celda que tenga sitio. Devuelve el número de celda en la que se inserta o 0 si no se inserta.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.haySitio()){
+                celda.insertarArticulo(articulo);
+                return i;
+            }
+        }
         return 0;
     }
 
@@ -106,6 +145,13 @@ public class Balda {
      */
     public int sacarArticulo(String id) {
         // TODO: 68 - Saca el artículo con el id indicado de la celda en la que se encuentre. Devuelve el número de celda en la que se saca o 0 si no se saca.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.sacarArticulo(id)){
+                celda.sacarArticulo(id);
+                return i;
+            }
+        }
         return 0;
     }
     // endregion
@@ -138,6 +184,16 @@ public class Balda {
         System.out.println("-".repeat(1 + 13 * LIMITE_CELDAS));
         int n = getCelda(1).getCapacidadArticulos();
         // TODO: 69 - Pinta la balda con el formato que se indica en los ejemplos del enunciado.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            System.out.print("|");
+            for (int j = 1; j <= LIMITE_CELDAS; j++) {
+                Celda celda = getCelda(j);
+                Articulo articulo = celda.getArticulo(i);
+                String s = articulo != null?articulo.getId():" ".repeat(10);
+                System.out.printf(" %10s |", s);
+            }
+            System.out.println();
+        }
         System.out.println("-".repeat(1 + 13 * LIMITE_CELDAS));
     }
 
